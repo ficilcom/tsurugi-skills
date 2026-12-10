@@ -1,6 +1,6 @@
 ---
 name: tsurugi-provider-profile
-description: 剣-TSURUGI- の「受注者プロフィール」を、案件に応募できる条件（受注要件）を満たし、発注者が判断しやすい内容に整える。「Tsurugi の受注者プロフィールを作って」「応募できるようにしたい」「プロフィールを見直して」「受注要件を満たしていないと言われた」ときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- の「受注者プロフィール」（公開プロフィール）を登録・更新し、案件に応募できる条件（受注要件）を満たして発注者が判断しやすい内容に整える。「Tsurugi の受注者プロフィールを作って」「応募できるようにしたい」「プロフィールを見直して」「受注要件を満たしていないと言われた」ときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Publish and update TSURUGI service provider profiles.
 ---
 
 # 受注者プロフィールの整備

@@ -1,6 +1,6 @@
 ---
 name: tsurugi-order-posting
-description: 剣-TSURUGI- に発注者として案件を出す。聞き取りから案件の文章を作り、下書き保存・公開条件の確認・公開まで進める。募集の終了と再公開もする。「Tsurugi に案件を出したい」「Tsurugi でパートナーを募集したい」「案件の説明文を書いて」「案件の募集を締め切って」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- に発注者として案件を出す。聞き取りから案件の文章を作り、下書き保存・編集・下書きの完全削除・公開条件の確認・公開・募集終了・再公開を行う。「Tsurugi に案件を出したい」「Tsurugi でパートナーを募集したい」「案件の説明文を書いて」「案件の募集を締め切って」「案件の下書きを削除して」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Create, edit, permanently delete drafts, publish, close, and republish TSURUGI orders.
 ---
 
 # 案件の作成と公開（発注者向け）
@@ -61,5 +61,6 @@ MCP で作成・編集した案件は「会員限定公開」になる。変え�
 
 - `close_order`: 募集を終了する。応募中の応募はそのまま残る。
 - `republish_order`: 応募を承諾していなければ、募集終了の案件を再公開できる。
-- どちらもユーザーの明示的な指示があってから呼ぶ。
+- `delete_order`: 下書きの案件を完全に削除する（公開中・募集終了の案件は削除できない）。元に戻せないため、必ず対象案件の削除を明示的に指示されてから呼ぶ。
+- いずれもユーザーの明示的な指示があってから呼ぶ。
 - 自分の案件の一覧は `list_own_orders`。応募が届いたら `tsurugi-applicant-selection` で確認・比較する。

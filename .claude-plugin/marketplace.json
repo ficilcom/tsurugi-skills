@@ -12,7 +12,7 @@
     {
       "name": "tsurugi",
       "source": "./",
-      "description": "剣-TSURUGI- を AI から使うためのスキル（実績・受注者プロフィール・案件への応募・案件の掲載と応募者の選定・案件メッセージ）"
+      "description": "剣-TSURUGI-（tsurugi.marketing）の MCP サーバーと連携するスキル集。実績・案件の検索、下書き作成・編集、公開・非公開・完全削除、公開される受注者プロフィールの登録・更新、案件への応募送信・取り下げ・承認・却下、案件メッセージの送信を行います。Skills for the TSURUGI MCP server: search, draft, update, publish, unpublish, and permanently delete track records and draft orders; publish and update provider profiles; submit, withdraw, accept, or reject order applications; and send order messages."
     }
   ]
 }
