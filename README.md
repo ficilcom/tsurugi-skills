@@ -1,20 +1,54 @@
 # tsurugi-skills
 
-[剣-TSURUGI-](https://tsurugi.marketing) を AI から使うためのスキル集です。AI に Tsurugi の MCP サーバーをつなぎ、これらのスキルを入れると、実績ポートフォリオの作成、受注者プロフィールの整備、案件探しと応募、案件の掲載と応募者の選定、案件メッセージへの対応を手伝ってもらえます。
+[剣-TSURUGI-](https://tsurugi.marketing) を AI から使うためのプラグイン／スキル集です。Tsurugi のリモート MCP サーバー（`https://tsurugi.marketing/mcp`）と連携し、実績ポートフォリオの作成・公開・非公開・削除、公開される受注者プロフィールの登録・更新、案件の作成・下書き削除・公開・募集終了・再公開、案件検索と応募の送信・取り下げ・承認・却下、案件会話でのメッセージ送信を行えます。
 
 Claude Code・Codex・Claude アプリ（claude.ai／Claude Desktop）で使えます。
+
+> **English summary**: Skills for connecting AI assistants to the **TSURUGI** (`https://tsurugi.marketing/mcp`) remote MCP server. Its tools can read/search records, create/update drafts, **publish/unpublish** track records and orders, **publish/update** service provider profiles, **send** order messages and submit/withdraw/accept/reject order applications, and **permanently delete** track records and draft orders. See [Overview (English)](#overview-english) below for full tool capabilities.
+
+## MCP サーバーでできること（公開・送信・削除を含む）
+
+Tsurugi MCP サーバー（`https://tsurugi.marketing/mcp`）は、OAuth 認証に使用した Web セッションで選択中の個人または企業アカウントとして、以下の操作を行うツールを提供します。
+
+### 1. 閲覧・検索・下書き作成・文章チェック
+
+- 公開実績・公開案件・タグ・業界・支援領域の検索と取得
+- 選択中のアカウントの実績・案件・応募・受注者プロフィール・案件会話・未読数の取得、操作アカウントと権限の確認
+- 記入ガイドの取得と文章チェック、実績や案件の下書き作成・編集、タグ作成、案件会話の既読化
+
+### 2. 公開・公開状態の変更
+
+- **実績の公開・非公開化**: `publish_track_record` で実績を公開し、`unpublish_track_record` で公開済み実績を下書きに戻します。`update_track_record` で公開中の内容や公開範囲（一般公開・会員限定など）を更新できます。
+- **案件の公開・募集終了・再公開**: `publish_order` で下書き案件を公開して応募を受け付け、`close_order` で募集を終了し、`republish_order` で再公開します。
+- **受注者プロフィールの公開・更新**: `create_service_provider_profile`・`update_service_provider_profile` で、発注者に表示される受注者プロフィールを登録・更新します（下書きはなく保存すると公開されます）。
+
+### 3. 送信・相手への操作
+
+- **案件メッセージの送信**: `send_order_message` で発注者または応募者との案件会話にメッセージを送信します。送信したメッセージは相手に届き、取り消せません。
+- **案件への応募送信・取り下げ**: `apply_to_order` で公開中の案件へ応募を送信し（発注者の応募一覧と案件会話に表示されます）、`withdraw_order_application` で応募を取り下げます。取り下げ後に同じ案件へ再応募することはできません。
+- **応募の承認・却下**: `accept_order_application` で応募を承認し、`reject_order_application` で却下します。承認すると案件は募集終了になり、他の応募中の応募はすべて却下されます。いずれも取り消せません。
+
+### 4. 削除
+
+- **実績の完全削除**: `delete_track_record` で選択中のアカウントの実績（下書き・公開済みを問わず）を完全に削除します。元に戻せません（アップロード済みの画像ファイルは削除されません）。
+- **案件の下書きの完全削除**: `delete_order` で選択中のアカウントの下書き案件を完全に削除します。元に戻せません（公開中・募集終了の案件は削除できません）。
+
+### 5. 含まれない操作（支払い・アクセス権の変更）
+
+- **支払い・決済ツールはありません**: 契約条件の合意や支払いは当事者間で別途行います。
+- **アクセス権・アカウント権限の変更ツールはありません**: ユーザーのロール付与、企業メンバーの招待・権限変更、アカウント設定や認証情報の変更は MCP からは行えません。
 
 ## スキル一覧
 
 | スキル | できること |
 |---|---|
-| `tsurugi-mcp` | Tsurugi MCP への接続と、使うときの共通ルール |
-| `tsurugi-track-record` | 実績（ポートフォリオ記事）を聞き取りから下書き・公開まで作る。既存の実績の改善 |
-| `tsurugi-provider-profile` | 受注者プロフィールを、応募できる条件を満たす内容に整える |
-| `tsurugi-order-application` | 案件を探して応募し、応募後の最初のメッセージ（提案）を書く |
-| `tsurugi-messages` | 案件メッセージの未読を確かめ、返信案を作って送る |
-| `tsurugi-order-posting` | 発注者として案件の文章を作り、下書き保存・公開・募集終了まで進める |
-| `tsurugi-applicant-selection` | 自分の案件に届いた応募を比べ、確認の質問を送り、承諾まで進める |
+| `tsurugi-mcp` | Tsurugi MCP への接続と、公開・送信・削除を含む操作時の共通ルール |
+| `tsurugi-track-record` | 実績（ポートフォリオ記事）の作成・改善・**公開・非公開（下書き戻し）・完全削除** |
+| `tsurugi-provider-profile` | 公開される受注者プロフィールの**登録・更新**（応募要件の整備） |
+| `tsurugi-order-application` | 案件検索、**応募の送信・取り下げ**、応募後の**提案メッセージ送信** |
+| `tsurugi-messages` | 案件メッセージの未読確認・閲覧・既読化、返信案の作成と**メッセージ送信** |
+| `tsurugi-order-posting` | 発注案件の作成・編集・**下書きの完全削除・公開・募集終了・再公開** |
+| `tsurugi-applicant-selection` | 届いた応募の確認・比較、**確認メッセージの送信**、**応募の承認・却下** |
 
 ## 使い始める
 
@@ -91,9 +125,35 @@ MCP をつなぐ: 「Customize」→「Connectors」→「Add custom connector�
 
 ## 安心して使うために
 
-- 公開・応募・メッセージ送信・削除などの前に、AI は必ず内容を見せて確認を求めます。
-- MCP で扱えるのは個人アカウントの情報だけです。企業アカウントの操作や画像のアップロードは Web の画面で行います。
+- 公開・非公開・応募の送信・取り下げ・承認・却下・メッセージ送信・完全削除の前に、AI は必ず内容と影響を見せて明示的な確認を求めます。
+- MCP の操作は、OAuth 連携に使用した Web セッションで選択中の個人または企業アカウントの名義で実行されます。画像・PDF のアップロードやアカウント権限の変更は Web の画面で行います。
 - Tsurugi 側の対応状況によって MCP から使えない操作があるときは、AI が Web の画面を案内します。
+
+## Overview (English)
+
+`tsurugi-skills` is a plugin and skill collection for [TSURUGI](https://tsurugi.marketing) (`https://tsurugi.marketing/mcp`), a Japanese B2B marketing portfolio and order-matching platform.
+
+### What the TSURUGI MCP Server Can Do
+
+When authenticated via OAuth, the TSURUGI MCP server acts on behalf of the personal or enterprise account selected in the connected web session and provides tools for:
+
+- **Read, search, draft, and validate**: Search published track records and orders, list tags/industries/support types, inspect your own track records, orders, applications, provider profile, and conversations (including unread counts), get writing guides, validate draft content, create/edit drafts, create tags, and mark conversations as read.
+- **Publish and change publication status**:
+  - **Publish / unpublish track records** (`publish_track_record`, `unpublish_track_record`) and update track record content and visibility (`update_track_record`).
+  - **Publish, close, and republish orders** (`publish_order`, `close_order`, `republish_order`).
+  - **Publish and update your service provider profile** (`create_service_provider_profile`, `update_service_provider_profile`), which is immediately visible to requesters.
+- **Send messages and submit or decide applications**:
+  - **Send messages** (`send_order_message`) in order conversations. Sent messages are delivered to the other party and cannot be undone.
+  - **Submit or withdraw order applications** (`apply_to_order`, `withdraw_order_application`). Applying creates a conversation visible to the requester; withdrawing is permanent and you cannot re-apply to the same order.
+  - **Accept or reject applications** (`accept_order_application`, `reject_order_application`) as a requester. Accepting closes the order and automatically rejects all other pending applications; both actions are irreversible.
+- **Permanently delete**:
+  - **Delete track records** (`delete_track_record`): Permanently deletes a draft or published track record. This cannot be undone (uploaded image files are not deleted).
+  - **Delete draft orders** (`delete_order`): Permanently deletes a draft order. This cannot be undone (published or closed orders cannot be deleted).
+- **Not supported (no payment or access-control tools)**:
+  - The server does **not** include any tools for **payments or billing**.
+  - The server does **not** include any tools for **changing account permissions, roles, team membership, or access controls**.
+
+All skills instruct the AI to show the exact content and impact and require explicit user confirmation before publishing, sending, withdrawing, accepting/rejecting, or permanently deleting anything.
 
 ## 開発者向け
 

@@ -1,6 +1,6 @@
 ---
 name: tsurugi-order-application
-description: 剣-TSURUGI- で自分に合う案件を探して応募し、応募後の最初のメッセージ（提案）を書く。「Tsurugi で案件を探して」「この案件に応募したい」「応募後の提案メッセージを書いて」「応募状況を確認して」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- で自分に合う案件を探して応募の送信・取り下げ（辞退）を行い、応募後の最初の提案メッセージを送信する。「Tsurugi で案件を探して」「この案件に応募したい」「応募後の提案メッセージを書いて」「応募状況を確認して」「応募を取り下げたい」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Search orders, submit or withdraw order applications, and send proposal messages on TSURUGI.
 ---
 
 # 案件探し・応募・最初の提案メッセージ

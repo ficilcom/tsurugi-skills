@@ -1,6 +1,6 @@
 ---
 name: tsurugi-applicant-selection
-description: 剣-TSURUGI- で自分が出した案件に届いた応募を確認・比較し、応募者への確認の質問を作り、承諾または却下まで進める。「Tsurugi の案件に応募が来ているか見て」「応募者を比較して」「どの応募者がよいか整理して」「この応募を承諾したい」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- で自分が出した案件に届いた応募を確認・比較し、応募者へ確認メッセージを送ったうえで、応募の承認または却下（いずれも取消不可）を行う。「Tsurugi の案件に応募が来ているか見て」「応募者を比較して」「どの応募者がよいか整理して」「この応募を承諾したい」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Review applications, send messages to applicants, and accept or reject applications on TSURUGI.
 ---
 
 # 応募者の確認・比較・承諾（発注者向け）

@@ -1,6 +1,6 @@
 ---
 name: tsurugi-track-record
-description: 剣-TSURUGI- の「実績」（ポートフォリオ記事）を、聞き取りから下書き保存・公開まで作る。既存の実績を読み直して改善もする。「Tsurugi に実績を書きたい」「ポートフォリオを作って」「この支援事例を Tsurugi に載せたい」「実績を見直して」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- の「実績」（ポートフォリオ記事）を聞き取りから下書き保存・更新・公開・下書き戻し（非公開化）・完全削除まで扱う。既存の実績を読み直して改善もする。「Tsurugi に実績を書きたい」「ポートフォリオを作って」「この支援事例を Tsurugi に載せたい」「実績を見直して」「実績を削除して」と言われたときに使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Create, update, publish, unpublish, and permanently delete TSURUGI track records.
 ---
 
 # 実績ポートフォリオの作成・改善

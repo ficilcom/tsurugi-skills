@@ -1,6 +1,6 @@
 ---
 name: tsurugi-messages
-description: 剣-TSURUGI- の案件メッセージ（発注者・応募者とのやりとり）の未読を確かめ、要約と返信案を作り、確認のうえ送信する。「Tsurugi のメッセージを確認して」「Tsurugi に未読ある？」「この返信を考えて」と言われたときや、定期的な確認に使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。
+description: 剣-TSURUGI- の案件メッセージ（発注者・応募者とのやりとり）の未読確認・閲覧・既読化を行い、要約と返信案を作って確認のうえメッセージを送信する（送信後は取消不可）。「Tsurugi のメッセージを確認して」「Tsurugi に未読ある？」「この返信を考えて」と言われたときや、定期的な確認に使う。Tsurugi の MCP 接続が前提（未接続なら tsurugi-mcp）。Read order conversations, mark them as read, and send messages on TSURUGI.
 ---
 
 # 案件メッセージの確認と返信
